@@ -35,7 +35,7 @@ const protect = async (req, res, next) => {
         });
       }
 
-      res.status(401).json({
+      return res.status(401).json({
         success: false,
         error: 'Not authorized, token failed',
         statusCode: 401
