@@ -7,7 +7,7 @@ export const getFlashcards = async (req, res, next) => {
   try {
     const flashcards = await Flashcard.find({
       userId: req.user._id,
-      documentId: req.params.documentID
+      documentId: req.params.documentId
     })
       .populate('documentId', 'title FileName')
       .sort({ createdAt: -1});
@@ -49,7 +49,7 @@ export const getAllFlashcardsSets = async (req, res, next) => {
 export const reviewFlashcard = async (req, res, next) => {
   try {
     const flashcardSet = await Flashcard.findOne({
-      'cards._id': req.params.cardId,
+      'cards._id': req.params.cardID,
       userId: req.user._id,
     });
 
@@ -61,7 +61,7 @@ export const reviewFlashcard = async (req, res, next) => {
       });
     }
 
-    const cardIndex = flashcardSet.cards.findIndex(card => card._id.toString() === req.params.cardId);
+    const cardIndex = flashcardSet.cards.findIndex(card => card._id.toString() === req.params.cardID);
 
     if (cardIndex === -1){
       return res.status(404).json({
