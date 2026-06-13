@@ -99,7 +99,6 @@ ${text.substring(0, 15000)}`;
     });
 
     const generatedText = response.text;
-
     const questions = [];
     const questionBlocks = generatedText.split('---').filter(q => q.trim());
 
@@ -109,16 +108,22 @@ ${text.substring(0, 15000)}`;
 
       for (const line of lines) {
         const trimmed = line.trim();
+
         if (trimmed.startsWith('Q:')) {
           question = trimmed.substring(2).trim();
-        } else if (trimmed.match(/^\d\.\s/)) {
-          options.push(trimmed.substring(3).trim());
-        } else if (trimmed.startsWith('C:')) {
+        }
+        else if (/^O[1-4]:/.test(trimmed)) {
+          options.push(trimmed.split(':')[1].trim());
+        }
+        else if (trimmed.startsWith('C:')) {
           correctAnswer = trimmed.substring(2).trim();
-        } else if (trimmed.startsWith('E:')) {
+        }
+        else if (trimmed.startsWith('E:')) {
           explanation = trimmed.substring(2).trim();
-        } else if (trimmed.startsWith('D:')) {
+        }
+        else if (trimmed.startsWith('D:')) {
           const diff = trimmed.substring(2).trim().toLowerCase();
+
           if (['easy', 'medium', 'hard'].includes(diff)) {
             difficulty = diff;
           }
