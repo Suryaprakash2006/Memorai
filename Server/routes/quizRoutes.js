@@ -5,7 +5,7 @@ import {
   submitQuiz,
   getQuizResults,
   deleteQuiz
-} from '../controllers/quiz Controller.js';
+} from '../controllers/quizController.js';
 import protect from '../middleware/auth.js';
 
 const router = express.Router();
